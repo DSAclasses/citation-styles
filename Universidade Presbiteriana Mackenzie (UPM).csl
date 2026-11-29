@@ -41,7 +41,7 @@
     </contributor>
     <category citation-format="author-date"/>
     <summary>Estilo ABNT adaptado para a Universidade Presbiteriana Mackenzie, baseado no estilo do Ibict (autoria abreviada), sem as indicações [s.l.] e [s.n.] na lista de referências.</summary>
-    <updated>2026-11-26T20:40:00-03:00</updated>
+    <updated>2026-11-28T23:25:00-03:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale xml:lang="pt">
@@ -49,6 +49,27 @@
       <term name="in">in</term>
       <term name="ordinal">.</term>
       <term name="no-publisher" form="short">s.n.</term>
+      <term name="editor" form="short">
+        <single>org.</single>
+        <multiple>org.</multiple>
+      </term>
+      <term name="organizer" form="short">
+        <single>org.</single>
+        <multiple>org.</multiple>
+      </term>
+      <term name="no date" form="short">s.d.</term>
+      <term name="volume" form="short">
+        <single>v.</single>
+        <multiple>v.</multiple>
+      </term>
+      <term name="issue" form="short">
+        <single>n.</single>
+        <multiple>n.</multiple>
+      </term>
+      <term name="page" form="short">
+        <single>p.</single>
+        <multiple>p.</multiple>
+      </term>
       <term name="composer">
         <single>compositor</single>
         <multiple>compositores</multiple>
@@ -348,13 +369,18 @@
   </macro>
   <macro name="issued">
     <choose>
-      <if variable="issued" match="any">
+      <if type="article article-journal" variable="issued" match="all">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else-if variable="issued" match="any">
         <date variable="issued" delimiter=" ">
           <date-part name="day"/>
           <date-part name="month" form="short"/>
           <date-part name="year"/>
         </date>
-      </if>
+      </else-if>
       <else-if type="patent" match="any">
         <date variable="issued" delimiter=" " prefix="Concessão: ">
           <date-part name="day"/>
@@ -362,9 +388,6 @@
           <date-part name="year"/>
         </date>
       </else-if>
-      <else>
-        <text term="no date" form="short" text-case="capitalize-first" font-style="italic" prefix="[" suffix="]"/>
-      </else>
     </choose>
   </macro>
   <macro name="issued-year">
@@ -389,10 +412,14 @@
         <label variable="issue" form="short"/>
         <text variable="issue"/>
       </group>
-      <group delimiter=" ">
-        <label variable="edition" form="short"/>
-        <text variable="edition"/>
-      </group>
+      <choose>
+        <if type="chapter entry-dictionary entry-encyclopedia" match="none">
+          <group delimiter=" ">
+            <label variable="edition" form="short"/>
+            <text variable="edition"/>
+          </group>
+        </if>
+      </choose>
       <group delimiter=" ">
         <label variable="section" text-case="capitalize-first"/>
         <text variable="section"/>
@@ -508,9 +535,6 @@
           <date-part name="year"/>
         </date>
       </if>
-      <else>
-        <text term="no date" form="short" text-case="capitalize-first" font-style="italic" prefix=", [" suffix="]"/>
-      </else>
     </choose>
   </macro>
   <macro name="title">
@@ -559,14 +583,14 @@
       <key macro="issued-year"/>
     </sort>
     <layout prefix="(" suffix=")" delimiter="; ">
-      <group>
-        <text suffix=", " macro="author-short"/>
+      <group delimiter=", ">
+        <text macro="author-short"/>
         <text macro="issued-year"/>
-        <text prefix=", " macro="citation-locator"/>
+        <text macro="citation-locator"/>
       </group>
     </layout>
   </citation>
-  <bibliography hanging-indent="false" entry-spacing="1" line-spacing="1">
+  <bibliography hanging-indent="false" entry-spacing="0" line-spacing="1">
     <sort>
       <key macro="author"/>
       <key macro="title"/>
